@@ -25,3 +25,6 @@
 
 /* Persistent navigation, soft booking CTA, and recognizable social brand glyphs. */
 html{scroll-padding-top:136px}.site-header{position:sticky;top:0;z-index:50;box-shadow:0 1px 0 rgba(115,97,143,.08)}.nav-enquire{border:1px solid transparent;border-radius:999px;background:#e5def6;color:#51416f;padding:12px 24px}.nav-enquire:hover{background:#d7cbee;color:#40315c}.social-links{gap:12px}.social-links a{display:inline-flex;width:44px;height:44px;align-items:center;justify-content:center;border-radius:50%;transition:background .2s,transform .2s}.social-links a:hover{background:#e5def6;transform:translateY(-2px)}.social-links img{width:24px;height:24px}@media(max-width:800px){html{scroll-padding-top:120px}.site-header nav{max-height:calc(100svh - 96px);overflow-y:auto}}
+
+/* Original MM monogram beneath the introduction. */
+.intro-monogram{display:block;width:112px;height:112px;object-fit:contain;margin:28px auto 0;opacity:.8}@media(max-width:520px){.intro-monogram{width:94px;height:94px;margin-top:24px}}
