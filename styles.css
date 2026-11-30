@@ -28,3 +28,8 @@ html{scroll-padding-top:136px}.site-header{position:sticky;top:0;z-index:50;box-
 
 /* Original MM monogram beneath the introduction. */
 .intro-monogram{display:block;width:112px;height:112px;object-fit:contain;margin:28px auto 0;opacity:.8}@media(max-width:520px){.intro-monogram{width:94px;height:94px;margin-top:24px}}
+
+/* One soft, consistent treatment for every call-to-action button. */
+.button,.hero-bottom .button,.nav-enquire,.gallery-more .text-link{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:15px 26px;border:1px solid transparent;border-radius:999px;background:#e5def6;color:#51416f;font-family:var(--sans);font-size:.875rem;font-weight:500;letter-spacing:.04em;line-height:1.5;transition:background .25s,color .25s}
+.button:hover,.hero-bottom .button:hover,.nav-enquire:hover,.gallery-more .text-link:hover{background:#d7cbee;color:#40315c;border-color:transparent}
+.filters{gap:10px 12px}.filters button{border:1px solid transparent;border-radius:999px;padding:8px 14px}.filters button:hover,.filters button.active{background:#e5def6;color:#51416f;border-color:transparent}
