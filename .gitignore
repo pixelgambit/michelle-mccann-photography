@@ -1,0 +1,10 @@
+.DS_Store
+Thumbs.db
+node_modules/
+.env
+.env.*
+research/
+original-home.html
+research.mjs
+assets.mjs
+preview.mjs
