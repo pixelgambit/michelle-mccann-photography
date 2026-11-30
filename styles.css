@@ -33,3 +33,14 @@ html{scroll-padding-top:136px}.site-header{position:sticky;top:0;z-index:50;box-
 .button,.hero-bottom .button,.nav-enquire,.gallery-more .text-link{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:15px 26px;border:1px solid transparent;border-radius:999px;background:#e5def6;color:#51416f;font-family:var(--sans);font-size:.875rem;font-weight:500;letter-spacing:.04em;line-height:1.5;transition:background .25s,color .25s}
 .button:hover,.hero-bottom .button:hover,.nav-enquire:hover,.gallery-more .text-link:hover{background:#d7cbee;color:#40315c;border-color:transparent}
 .filters{gap:10px 12px}.filters button{border:1px solid transparent;border-radius:999px;padding:8px 14px}.filters button:hover,.filters button.active{background:#e5def6;color:#51416f;border-color:transparent}
+
+/* Natural-ratio mosaic: aligned column tops and equal gutters, without offsets. */
+.gallery{display:block;column-count:3;column-gap:24px}.gallery-card:nth-child(n){display:inline-block;vertical-align:top;width:100%;margin:0 0 24px;break-inside:avoid}.photo-wrap{aspect-ratio:auto}.gallery-card img{height:auto;object-fit:contain}
+.hero,.photo-wrap,.about-photo img,.experience-image,.interlude{border-radius:12px;box-shadow:0 8px 28px rgba(141,132,216,.16)}.lightbox figure img{border-radius:8px}
+.about{background:#e5def6;color:var(--ink)}.about-copy .eyebrow,.about h2 em{color:var(--brand-deep)}.about-copy p{color:#62566f}.about-photo>span{color:#62566f}.about .signature{color:#73618f}.about .light-link{color:#51416f;border-color:#a18bc7}
+@keyframes michelle-reveal{from{opacity:0;translate:0 6px}to{opacity:1;translate:0 0}}
+@media(prefers-reduced-motion:no-preference){.motion-pending{opacity:1}.motion-visible{animation:michelle-reveal 1600ms cubic-bezier(.37,0,.63,1) var(--reveal-delay,0ms) both}.hero-image{animation-duration:1600ms;animation-timing-function:cubic-bezier(.37,0,.63,1)}}
+@media(max-width:800px){.gallery{column-count:2;column-gap:16px}.gallery-card:nth-child(n){margin-bottom:20px}}
+@media(max-width:520px){.gallery{column-gap:12px}.gallery-card:nth-child(n){margin-bottom:16px}.hero,.photo-wrap,.about-photo img,.experience-image,.interlude{border-radius:9px}}
+@media(prefers-reduced-motion:reduce){.motion-pending,.motion-visible{opacity:1;translate:none;animation:none!important}}
+@media print{.motion-pending,.motion-visible{opacity:1;translate:none;animation:none!important}}

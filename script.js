@@ -15,17 +15,21 @@ const lightbox = document.querySelector('#lightbox');
 const viewerImage = document.querySelector('#lightbox-image');
 
 function renderGallery() {
+  gallery.querySelectorAll(".gallery-card").forEach(card => revealObserver?.unobserve(card));
   gallery.replaceChildren();
   filtered.slice(0, shown).forEach((photo, index) => {
     const card = document.createElement('button');
     card.type = 'button';
     card.className = 'gallery-card';
+    card.dataset.photoSrc = photo.src;
     card.setAttribute('aria-label', `View ${photo.alt}`);
     const wrap = document.createElement('span');
     wrap.className = 'photo-wrap';
     const image = document.createElement('img');
     image.src = photo.src;
     image.alt = photo.alt;
+    image.width = photo.width;
+    image.height = photo.height;
     image.loading = 'lazy';
     image.decoding = 'async';
     wrap.append(image);
@@ -41,6 +45,7 @@ function renderGallery() {
     card.addEventListener('click', () => openPhoto(index));
     gallery.append(card);
   });
+  registerReveals(gallery.querySelectorAll(".gallery-card"));
   loadMore.hidden = shown >= filtered.length;
   status.textContent = `Showing ${Math.min(shown, filtered.length)} of ${filtered.length} photographs${currentFilter === 'All' ? '' : ` in ${currentFilter}`}.`;
 }
@@ -135,11 +140,59 @@ form.addEventListener('submit', event => {
   window.location.href = `mailto:info@michellemccann.co.za?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 });
 document.querySelector('#year').textContent = new Date().getFullYear();
-if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  document.documentElement.classList.add('motion-ready');
-  const observer = new IntersectionObserver(entries => entries.forEach(entry => {
-    if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); }
-  }), { threshold: 0.08 });
-  document.querySelectorAll('.reveal').forEach(element => observer.observe(element));
+// Match Monster Bound: 1600ms easing, 220ms group stagger, 6px rise.
+const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+let revealObserver;
+const registeredReveals = new WeakSet();
+const revealedPhotos = new Set();
+const pendingReveals = new Set();
+function showReveal(element, animate = true) {
+  element.classList.remove('motion-pending');
+  if (animate) element.classList.add('motion-visible');
+  if (element.dataset.photoSrc) revealedPhotos.add(element.dataset.photoSrc);
+  pendingReveals.delete(element);
+  revealObserver?.unobserve(element);
+}
+function registerReveals(elements) {
+  if (!revealObserver || motionPreference.matches) return;
+  Array.from(elements).forEach((element, index) => {
+    if (registeredReveals.has(element)) return;
+    registeredReveals.add(element);
+    if (element.dataset.photoSrc && revealedPhotos.has(element.dataset.photoSrc)) return;
+    let delay = (index % 4) * 220;
+    if (element.matches('.eyebrow')) delay = 0;
+    else if (element.matches('h1,h2')) delay = 120;
+    else if (element.matches('p') && element.previousElementSibling?.matches('h1,h2')) delay = 700;
+    element.style.setProperty('--reveal-delay', delay + 'ms');
+    element.classList.add('motion-pending');
+    pendingReveals.add(element);
+    revealObserver.observe(element);
+  });
+}
+if ('IntersectionObserver' in window && !motionPreference.matches) {
+  try {
+    revealObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (entry.isIntersecting) showReveal(entry.target);
+    }), { threshold: 0, rootMargin: '0px 0px 32px 0px' });
+    const groups = [
+      '.site-header .wordmark', '#navigation > a', '.hero-content > .eyebrow', '.hero-content > h1', '.hero-bottom > *',
+      '.intro > *', '.section-heading > div > *', '.section-heading > p', '.filters > button', '.gallery-more > *',
+      '.about-photo', '.about-copy > *', '.experience-intro > *', '.session-list > details',
+      '.interlude > div > *', '.contact-copy > *', '.enquiry-form > *', '.footer-top > *', '.footer-bottom > *'
+    ];
+    groups.forEach(selector => registerReveals(document.querySelectorAll(selector)));
+    document.addEventListener('focusin', event => {
+      const element = event.target.closest('.motion-pending,.motion-visible');
+      if (element) { showReveal(element, false); element.classList.remove('motion-visible'); }
+    });
+    motionPreference.addEventListener('change', event => {
+      if (!event.matches) return;
+      pendingReveals.forEach(element => showReveal(element, false));
+      revealObserver.disconnect();
+    });
+  } catch {
+    pendingReveals.forEach(element => showReveal(element, false));
+    revealObserver?.disconnect();
+  }
 }
 renderGallery();
